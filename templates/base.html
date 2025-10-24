@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE|default:'en' }}" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Lost & Found Kenya" %}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% trans 'Find lost items and ID cards in Kenya. Post found items for free. Secure payment system with M-Pesa integration.' %}{% endblock %}">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-900 h-full">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="{% url 'core:home' %}" class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-search text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">{% trans "Lost & Found" %}</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{% url 'core:home' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        {% trans "Home" %}
+                    </a>
+                    <a href="{% url 'items:lost_items' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        {% trans "Lost Items" %}
+                    </a>
+                    <a href="{% url 'items:found_items' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        {% trans "Found Items" %}
+                    </a>
+                    <a href="{% url 'core:how_it_works' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        {% trans "How It Works" %}
+                    </a>
+                    <a href="{% url 'core:contact' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        {% trans "Contact" %}
+                    </a>
+                </div>
+                
+                <!-- Right Side -->
+                <div class="flex items-center space-x-4">
+                    <!-- Language Toggle -->
+                    <div class="relative">
+                        <button id="languageToggle" class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-globe text-xs"></i>
+                            <span>{{ CURRENT_LANGUAGE|language_name_local|title }}</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div id="languageDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                            <div class="py-1">
+                                <a href="#" onclick="setLanguage('en')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 {% if CURRENT_LANGUAGE == 'en' %}bg-blue-50 text-blue-600{% endif %}">
+                                    English
+                                </a>
+                                <a href="#" onclick="setLanguage('sw')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 {% if CURRENT_LANGUAGE == 'sw' %}bg-blue-50 text-blue-600{% endif %}">
+                                    Kiswahili
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    {% if user.is_authenticated %}
+                        <div class="relative">
+                            <button id="userMenuToggle" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-blue-600 text-sm"></i>
+                                </div>
+                                <span>{{ user.get_short_name|default:user.username }}</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div id="userMenuDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                                <div class="py-1">
+                                    <a href="{% url 'items:my_items' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-list mr-2"></i>{% trans "My Items" %}
+                                    </a>
+                                    <a href="{% url 'items:post_lost' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-plus mr-2"></i>{% trans "Post Lost Item" %}
+                                    </a>
+                                    <a href="{% url 'items:post_found' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-plus mr-2"></i>{% trans "Post Found Item" %}
+                                    </a>
+                                    <hr class="my-1">
+                                    {% if user.email == ADMIN_EMAIL %}
+                                        <a href="{% url 'admin_dashboard:index' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                            <i class="fas fa-cog mr-2"></i>{% trans "Admin Dashboard" %}
+                                        </a>
+                                    {% endif %}
+                                    <a href="{% url 'account_logout' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                        <i class="fas fa-sign-out-alt mr-2"></i>{% trans "Logout" %}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="flex items-center space-x-2">
+                            <a href="{% url 'account_login' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                {% trans "Login" %}
+                            </a>
+                            <a href="{% url 'account_signup' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">
+                                {% trans "Sign Up" %}
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuToggle" class="text-gray-700 hover:text-blue-600 p-2">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="{% url 'core:home' %}" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-base font-medium transition-colors">
+                    {% trans "Home" %}
+                </a>
+                <a href="{% url 'items:lost_items' %}" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-base font-medium transition-colors">
+                    {% trans "Lost Items" %}
+                </a>
+                <a href="{% url 'items:found_items' %}" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-base font-medium transition-colors">
+                    {% trans "Found Items" %}
+                </a>
+                <a href="{% url 'core:how_it_works' %}" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-base font-medium transition-colors">
+                    {% trans "How It Works" %}
+                </a>
+                <a href="{% url 'core:contact' %}" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md text-base font-medium transition-colors">
+                    {% trans "Contact" %}
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-search text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">{% trans "Lost & Found Kenya" %}</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        {% trans "Connecting lost items with their owners across Kenya. Safe, secure, and reliable platform for recovering lost documents and valuables." %}
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="{{ FACEBOOK_URL }}" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="{{ TWITTER_URL }}" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="{{ INSTAGRAM_URL }}" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/{{ WHATSAPP_NUMBER|slice:'1:' }}" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">{% trans "Quick Links" %}</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'core:home' %}" class="text-gray-400 hover:text-white transition-colors">{% trans "Home" %}</a></li>
+                        <li><a href="{% url 'items:lost_items' %}" class="text-gray-400 hover:text-white transition-colors">{% trans "Lost Items" %}</a></li>
+                        <li><a href="{% url 'items:found_items' %}" class="text-gray-400 hover:text-white transition-colors">{% trans "Found Items" %}</a></li>
+                        <li><a href="{% url 'core:how_it_works' %}" class="text-gray-400 hover:text-white transition-colors">{% trans "How It Works" %}</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">{% trans "Support" %}</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'core:contact' %}" class="text-gray-400 hover:text-white transition-colors">{% trans "Contact Us" %}</a></li>
+                        <li><a href="{% url 'core:privacy_policy' %}" class="text-gray-400 hover:text-white transition-colors">{% trans "Privacy Policy" %}</a></li>
+                        <li><a href="{% url 'core:terms' %}" class="text-gray-400 hover:text-white transition-colors">{% trans "Terms of Service" %}</a></li>
+                        <li><a href="{{ WHATSAPP_NUMBER }}" class="text-gray-400 hover:text-white transition-colors">{% trans "WhatsApp Support" %}</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © {% now "Y" %} {% trans "Lost & Found Kenya" %}. {% trans "All rights reserved." %}
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Language dropdown toggle
+        document.getElementById('languageToggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('hidden');
+        });
+        
+        // User menu toggle
+        if (document.getElementById('userMenuToggle')) {
+            document.getElementById('userMenuToggle').addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = document.getElementById('userMenuDropdown');
+                dropdown.classList.toggle('hidden');
+            });
+        }
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#languageToggle') && !e.target.closest('#languageDropdown')) {
+                document.getElementById('languageDropdown').classList.add('hidden');
+            }
+            if (!e.target.closest('#userMenuToggle') && !e.target.closest('#userMenuDropdown')) {
+                const userDropdown = document.getElementById('userMenuDropdown');
+                if (userDropdown) userDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Set language function
+        function setLanguage(lang) {
+            fetch('{% url "core:set_language" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: 'language=' + lang
+            }).then(response => response.json())
+              .then(data => {
+                  if (data.success) {
+                      location.reload();
+                  }
+              });
+        }
+        
+        // Helper function to get cookies
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

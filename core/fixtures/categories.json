@@ -1,0 +1,156 @@
+[
+    {
+        "model": "core.category",
+        "pk": 1,
+        "fields": {
+            "name_en": "National ID Card",
+            "name_sw": "Kitambulisho cha Taifa",
+            "icon": "fas fa-id-card",
+            "is_active": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 2,
+        "fields": {
+            "name_en": "Driving License",
+            "name_sw": "Leseni ya Udereva",
+            "icon": "fas fa-car",
+            "is_active": true,
+            "order": 2
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 3,
+        "fields": {
+            "name_en": "Passport",
+            "name_sw": "Pasipoti",
+            "icon": "fas fa-passport",
+            "is_active": true,
+            "order": 3
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 4,
+        "fields": {
+            "name_en": "Student ID",
+            "name_sw": "Kitambulisho cha Mwanafunzi",
+            "icon": "fas fa-graduation-cap",
+            "is_active": true,
+            "order": 4
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 5,
+        "fields": {
+            "name_en": "Wallet",
+            "name_sw": "Mkoba",
+            "icon": "fas fa-wallet",
+            "is_active": true,
+            "order": 5
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 6,
+        "fields": {
+            "name_en": "Phone",
+            "name_sw": "Simu",
+            "icon": "fas fa-mobile-alt",
+            "is_active": true,
+            "order": 6
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 7,
+        "fields": {
+            "name_en": "Keys",
+            "name_sw": "Fungo",
+            "icon": "fas fa-key",
+            "is_active": true,
+            "order": 7
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 8,
+        "fields": {
+            "name_en": "Bag/Backpack",
+            "name_sw": "Mwili/Mfuko",
+            "icon": "fas fa-suitcase",
+            "is_active": true,
+            "order": 8
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 9,
+        "fields": {
+            "name_en": "Laptop/Tablet",
+            "name_sw": "Kompjeta/Jedwali",
+            "icon": "fas fa-laptop",
+            "is_active": true,
+            "order": 9
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 10,
+        "fields": {
+            "name_en": "Jewelry/Watch",
+            "name_sw": "Hereni/Saa",
+            "icon": "fas fa-gem",
+            "is_active": true,
+            "order": 10
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 11,
+        "fields": {
+            "name_en": "Credit/Debit Card",
+            "name_sw": "Kadi ya Mkopo/Umilikaji",
+            "icon": "fas fa-credit-card",
+            "is_active": true,
+            "order": 11
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 12,
+        "fields": {
+            "name_en": "Documents",
+            "name_sw": "Nyaraka",
+            "icon": "fas fa-file-alt",
+            "is_active": true,
+            "order": 12
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 13,
+        "fields": {
+            "name_en": "Clothing",
+            "name_sw": "Nguo",
+            "icon": "fas fa-tshirt",
+            "is_active": true,
+            "order": 13
+        }
+    },
+    {
+        "model": "core.category",
+        "pk": 14,
+        "fields": {
+            "name_en": "Other",
+            "name_sw": "Nyingine",
+            "icon": "fas fa-box-open",
+            "is_active": true,
+            "order": 99
+        }
+    }
+]

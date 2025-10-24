@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: lostfound
+      POSTGRES_USER: lostfound
+      POSTGRES_PASSWORD: lostfound123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  web:
+    build: .
+    environment:
+      - DEBUG=True
+      - DATABASE_URL=postgresql://lostfound:lostfound123@db:5432/lostfound
+      - SECRET_KEY=your-secret-key-here-change-in-production
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+      - EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+      - MPESA_ENVIRONMENT=sandbox
+      - MPESA_CONSUMER_KEY=your-consumer-key
+      - MPESA_CONSUMER_SECRET=your-consumer-secret
+      - MPESA_SHORTCODE=your-shortcode
+      - MPESA_PASSKEY=your-passkey
+      - MPESA_CALLBACK_URL=http://localhost:8000/payments/mpesa/callback/
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./media:/app/media
+      - ./static:/app/static
+    command: gunicorn lostfound.wsgi:application --bind 0.0.0.0:8000 --workers 3
+
+volumes:
+  postgres_data:
